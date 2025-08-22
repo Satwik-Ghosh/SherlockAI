@@ -1,205 +1,251 @@
 import React, { useState } from 'react';
+import { Search, Zap, Eye, Shield, Clock, BookOpen, Scroll, Crown, Compass } from 'lucide-react';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FileUploader from './components/FileUploader';
 import Results, { AnalysisResult } from './components/Results';
 import { aiDetectionService } from './services/aiDetectionService';
-import { Sparkles, Shield, Zap, Users, AlertCircle } from 'lucide-react';
 
-function App() {
+export default function App() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [selectedFileName, setSelectedFileName] = useState<string>('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string>('');
 
   const handleFileSelect = async (file: File) => {
     setIsAnalyzing(true);
+    setError('');
     setResult(null);
-    setError(null);
     setSelectedFileName(file.name);
 
     try {
       const analysisResult = await aiDetectionService.analyzeFile(file);
       setResult(analysisResult);
-    } catch (error) {
-      console.error('Analysis failed:', error);
-      setError('Analysis failed. Please try again with a different file.');
+    } catch (err) {
+      setError('Investigation failed. Please try again with a different file.');
+      console.error('Analysis error:', err);
     } finally {
       setIsAnalyzing(false);
     }
   };
 
-  const handleTryAgain = () => {
-    setResult(null);
-    setSelectedFileName('');
-    setError(null);
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-yellow-25 to-orange-50 relative overflow-hidden">
+      {/* Victorian Wallpaper Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.08'%3E%3Cpath d='M40 40c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm20-20v40h40V20H60z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+        }} />
+      </div>
+
       <Header />
       
-      <main className="flex-1">
+      <main className="relative z-10">
         {/* Hero Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Investigate <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent animate-pulse">
-                AI-Generated
-              </span> Content
-            </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Detective-level machine learning algorithms to identify artificially generated images and videos. 
-              Solve the mystery of deepfakes and synthetic media with Sherlock Holmes precision.
-            </p>
-          </div>
-        </section>
-
-        {/* Upload Section */}
-        <section className="py-8 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto">
-            <FileUploader onFileSelect={handleFileSelect} isAnalyzing={isAnalyzing} />
-          </div>
-        </section>
-
-        {/* Error Section */}
-        {error && (
-          <section className="py-8 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl mx-auto">
-              <div className="bg-red-50 border border-red-200 rounded-lg p-6 flex items-center space-x-3">
-                <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0" />
-                <div>
-                  <h3 className="text-lg font-medium text-red-800">Analysis Error</h3>
-                  <p className="text-red-700 mt-1">{error}</p>
+        <section className="py-20 px-4 sm:px-6 lg:px-8 text-center relative">
+          {/* Decorative Elements */}
+          <div className="absolute top-10 left-10 w-16 h-16 border-4 border-amber-300 rounded-full opacity-20 animate-pulse"></div>
+          <div className="absolute top-20 right-20 w-12 h-12 border-4 border-red-400 rounded-full opacity-20 animate-bounce"></div>
+          <div className="absolute bottom-10 left-1/4 w-8 h-8 border-4 border-yellow-400 rounded-full opacity-20 animate-ping"></div>
+          
+          <div className="max-w-4xl mx-auto">
+            {/* Enhanced Logo Display */}
+            <div className="flex justify-center mb-8">
+              <div className="relative group">
+                <div className="absolute -inset-4 bg-gradient-to-r from-amber-400 via-red-500 to-yellow-500 rounded-full blur-lg opacity-30 group-hover:opacity-50 transition duration-500 animate-pulse"></div>
+                <div className="relative bg-gradient-to-br from-amber-100 via-yellow-100 to-orange-100 p-6 rounded-full border-4 border-amber-400 shadow-2xl">
+                  <Search className="w-16 h-16 text-amber-800 animate-bounce" />
+                  <Zap className="w-6 h-6 text-red-600 absolute -top-2 -right-2 animate-ping" />
+                  <Crown className="w-4 h-4 text-amber-600 absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 animate-pulse" />
+                  <Eye className="w-4 h-4 text-blue-700 absolute bottom-2 right-2 animate-pulse" />
                 </div>
               </div>
-              <div className="text-center mt-6">
-                <button
-                  onClick={handleTryAgain}
-                  className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-colors"
-                >
-                  Try Again
-                </button>
-              </div>
             </div>
-          </section>
-        )}
 
-        {/* Results Section */}
-        {result && (
-          <section className="py-8 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-              <Results result={result} fileName={selectedFileName} />
-              <div className="text-center mt-8">
-                <button
-                  onClick={handleTryAgain}
-                  className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors"
-                >
-                  Analyze Another File
-                </button>
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 font-serif">
+              <span className="bg-gradient-to-r from-amber-800 via-red-700 to-amber-900 bg-clip-text text-transparent animate-pulse">
+                SherlockAI
+              </span>
+            </h1>
+            
+            <p className="text-2xl md:text-3xl text-amber-800 mb-4 font-serif italic">
+              "Elementary, my dear Watson!"
+            </p>
+            
+            <p className="text-xl text-amber-700 mb-8 max-w-3xl mx-auto font-serif leading-relaxed">
+              Employ the legendary detective's methods to investigate and expose AI-generated content with 
+              <span className="font-bold text-red-700"> Victorian-era precision</span> and 
+              <span className="font-bold text-amber-800"> modern machine learning</span>.
+            </p>
+
+            {/* Call to Action */}
+            <div className="mb-12">
+              <div className="bg-red-50 border-2 border-red-300 rounded-lg p-6 flex items-center space-x-3 shadow-lg">
+                <Scroll className="w-8 h-8 text-red-700 animate-bounce" />
+                <div className="text-left">
+                  <h3 className="text-lg font-bold text-red-800 font-serif">Case File: Digital Deception Investigation</h3>
+                  <p className="text-red-700 font-serif">Upload your evidence below to begin the investigation...</p>
+                </div>
               </div>
             </div>
-          </section>
-        )}
+
+            {/* File Upload */}
+            <div className="mb-12">
+              <FileUploader onFileSelect={handleFileSelect} isAnalyzing={isAnalyzing} />
+            </div>
+
+            {/* Error Display */}
+            {error && (
+              <div className="mb-8 p-4 bg-red-100 border-2 border-red-400 rounded-lg">
+                <p className="text-red-800 font-serif">
+                  <strong>Investigation Interrupted:</strong> {error}
+                </p>
+              </div>
+            )}
+
+            {/* Results */}
+            {result && (
+              <div className="mb-12">
+                <Results result={result} fileName={selectedFileName} />
+              </div>
+            )}
+          </div>
+        </section>
 
         {/* Features Section */}
-        {!result && (
-          <section id="features" className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-            <div className="max-w-7xl mx-auto">
-              <div className="text-center mb-16">
-                <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Choose SherlockAI?</h2>
-                <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                  Detective-level precision combined with user-friendly design for reliable AI content investigation.
+        <section id="features" className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-amber-25 to-yellow-25 relative">
+          {/* Decorative Border */}
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-400"></div>
+          
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold text-amber-900 mb-4 font-serif">Detective Capabilities</h2>
+              <p className="text-xl text-amber-700 font-serif italic">
+                "You see, but you do not observe." - Enhance your powers of deduction.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="bg-gradient-to-br from-amber-100 to-yellow-100 p-8 rounded-xl shadow-lg border-2 border-amber-300 hover:shadow-xl transition-all duration-300 hover:scale-105">
+                <div className="flex items-center justify-center w-16 h-16 bg-amber-200 rounded-full mb-6 mx-auto border-2 border-amber-400">
+                  <Search className="w-8 h-8 text-amber-800 animate-pulse" />
+                </div>
+                <h3 className="text-xl font-bold text-amber-900 mb-4 text-center font-serif">Image Investigation</h3>
+                <p className="text-amber-700 text-center font-serif">
+                  Examine photographic evidence with the precision of a master detective. 
+                  Uncover artificial generation patterns invisible to the untrained eye.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div className="text-center p-6 rounded-xl bg-blue-50 border border-blue-100">
-                  <Sparkles className="w-12 h-12 text-blue-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Detective-Level Detection</h3>
-                  <p className="text-gray-600">
-                    Powered by Hugging Face models trained on millions of samples for Sherlock Holmes-level accuracy.
-                  </p>
+              <div className="bg-gradient-to-br from-red-100 to-pink-100 p-8 rounded-xl shadow-lg border-2 border-red-300 hover:shadow-xl transition-all duration-300 hover:scale-105">
+                <div className="flex items-center justify-center w-16 h-16 bg-red-200 rounded-full mb-6 mx-auto border-2 border-red-400">
+                  <Eye className="w-8 h-8 text-red-800 animate-pulse" />
                 </div>
+                <h3 className="text-xl font-bold text-red-900 mb-4 text-center font-serif">Video Analysis</h3>
+                <p className="text-red-700 text-center font-serif">
+                  Scrutinize moving pictures for signs of digital manipulation. 
+                  Apply forensic techniques to expose deepfake deceptions.
+                </p>
+              </div>
 
-                <div className="text-center p-6 rounded-xl bg-green-50 border border-green-100">
-                  <Shield className="w-12 h-12 text-green-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Secure & Private</h3>
-                  <p className="text-gray-600">
-                    Your files are processed securely and never stored on our servers.
-                  </p>
+              <div className="bg-gradient-to-br from-blue-100 to-indigo-100 p-8 rounded-xl shadow-lg border-2 border-blue-300 hover:shadow-xl transition-all duration-300 hover:scale-105">
+                <div className="flex items-center justify-center w-16 h-16 bg-blue-200 rounded-full mb-6 mx-auto border-2 border-blue-400">
+                  <Shield className="w-8 h-8 text-blue-800 animate-pulse" />
                 </div>
-
-                <div className="text-center p-6 rounded-xl bg-purple-50 border border-purple-100">
-                  <Zap className="w-12 h-12 text-purple-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Lightning Fast</h3>
-                  <p className="text-gray-600">
-                    Get results in seconds with our optimized processing pipeline.
-                  </p>
-                </div>
-
-                <div className="text-center p-6 rounded-xl bg-orange-50 border border-orange-100">
-                  <Users className="w-12 h-12 text-orange-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">Real AI Investigation</h3>
-                  <p className="text-gray-600">
-                    Uses real Hugging Face AI models for authentic investigation results.
-                  </p>
-                </div>
+                <h3 className="text-xl font-bold text-blue-900 mb-4 text-center font-serif">Forensic Report</h3>
+                <p className="text-blue-700 text-center font-serif">
+                  Receive detailed case files with evidence, confidence levels, 
+                  and technical analysis worthy of Scotland Yard.
+                </p>
               </div>
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
         {/* About Section */}
-        {!result && (
-          <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl font-bold text-gray-900 mb-4">How It Works</h2>
-                <p className="text-xl text-gray-600">
-                  Our advanced detection system uses multiple layers of analysis to provide accurate results.
+        <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-amber-100 via-yellow-100 to-orange-100 relative">
+          {/* Victorian Ornaments */}
+          <div className="absolute top-8 left-8 w-24 h-24 border-4 border-amber-300 rounded-full opacity-10"></div>
+          <div className="absolute bottom-8 right-8 w-32 h-32 border-4 border-yellow-400 rounded-full opacity-10"></div>
+          
+          <div className="max-w-4xl mx-auto text-center">
+            <div className="flex items-center justify-center mb-8">
+              <BookOpen className="w-12 h-12 text-amber-800 mr-4 animate-pulse" />
+              <Compass className="w-10 h-10 text-red-700 animate-spin" style={{ animationDuration: '8s' }} />
+            </div>
+            
+            <h2 className="text-4xl font-bold text-amber-900 mb-4 font-serif">The Investigation Method</h2>
+            <p className="text-xl text-amber-700 font-serif italic">
+              "The game is afoot!" - Follow our systematic approach to uncovering digital deceptions.
+            </p>
+            
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="bg-amber-50 p-6 rounded-lg border-2 border-amber-300 shadow-lg">
+                <h3 className="text-lg font-bold text-amber-900 mb-3 font-serif">Step 1: Evidence Collection</h3>
+                <p className="text-amber-700 font-serif">
+                  Submit your digital evidence through our secure Victorian-inspired interface. 
+                  All file types accepted for thorough examination.
                 </p>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl font-bold text-blue-600">1</span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Upload Content</h3>
-                  <p className="text-gray-600">
-                    Drag and drop or select your image or video file for investigation.
-                  </p>
-                </div>
-
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl font-bold text-purple-600">2</span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">AI Analysis</h3>
-                  <p className="text-gray-600">
-                    Hugging Face models investigate patterns, metadata, and visual clues in real-time.
-                  </p>
-                </div>
-
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl font-bold text-green-600">3</span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Get Results</h3>
-                  <p className="text-gray-600">
-                    Receive detailed investigation report with confidence scores and discovered evidence.
-                  </p>
-                </div>
+              
+              <div className="bg-red-50 p-6 rounded-lg border-2 border-red-300 shadow-lg">
+                <h3 className="text-lg font-bold text-red-900 mb-3 font-serif">Step 2: Forensic Analysis</h3>
+                <p className="text-red-700 font-serif">
+                  Our advanced algorithms apply detective-level scrutiny, 
+                  examining patterns invisible to the human eye.
+                </p>
+              </div>
+              
+              <div className="bg-blue-50 p-6 rounded-lg border-2 border-blue-300 shadow-lg">
+                <h3 className="text-lg font-bold text-blue-900 mb-3 font-serif">Step 3: Deduction Process</h3>
+                <p className="text-blue-700 font-serif">
+                  Multiple detection models collaborate to reach a conclusion, 
+                  following Holmes' principle of logical deduction.
+                </p>
+              </div>
+              
+              <div className="bg-green-50 p-6 rounded-lg border-2 border-green-300 shadow-lg">
+                <h3 className="text-lg font-bold text-green-900 mb-3 font-serif">Step 4: Case Report</h3>
+                <p className="text-green-700 font-serif">
+                  Receive a comprehensive investigation report with confidence levels, 
+                  evidence patterns, and technical findings.
+                </p>
               </div>
             </div>
-          </section>
-        )}
+
+            <div className="mt-12 p-6 bg-gradient-to-r from-amber-100 to-yellow-100 rounded-lg border-2 border-amber-400 shadow-lg">
+              <p className="text-lg text-amber-800 font-serif italic">
+                "When you have eliminated the impossible, whatever remains, however improbable, must be the truth."
+                <br />
+                <span className="text-base text-amber-700 mt-2 block font-normal">
+                  - Sir Arthur Conan Doyle, through the voice of Sherlock Holmes
+                </span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Call to Action */}
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-red-100 via-amber-100 to-yellow-100 relative">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl font-bold text-amber-900 mb-6 font-serif">Begin Your Investigation</h2>
+            <p className="text-xl text-amber-700 mb-8 font-serif">
+              Join the ranks of digital detectives. Uncover the truth behind suspicious content.
+            </p>
+            <button 
+              onClick={() => document.querySelector('input[type="file"]')?.click()}
+              className="inline-flex items-center px-8 py-4 border-2 border-red-600 text-lg font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transition-all duration-300 shadow-lg hover:shadow-xl font-serif"
+            >
+              <Search className="w-6 h-6 mr-2 animate-bounce" />
+              Investigate <span className="bg-gradient-to-r from-red-700 via-amber-700 to-yellow-700 bg-clip-text text-transparent animate-pulse">
+                Mysteries
+              </span>
+            </button>
+          </div>
+        </section>
       </main>
 
       <Footer />
     </div>
   );
 }
-
-export default App;

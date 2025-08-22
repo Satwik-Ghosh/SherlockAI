@@ -64,10 +64,10 @@ export default function FileUploader({ onFileSelect, isAnalyzing }: FileUploader
   return (
     <div className="w-full max-w-2xl mx-auto">
       <div
-        className={`relative border-2 border-dashed rounded-xl p-8 transition-all duration-200 ${
+        className={`relative border-4 border-dashed rounded-xl p-8 transition-all duration-300 shadow-lg ${
           dragActive 
-            ? 'border-blue-500 bg-blue-50' 
-            : 'border-gray-300 hover:border-gray-400 bg-gray-50'
+            ? 'border-amber-500 bg-amber-50 shadow-xl' 
+            : 'border-amber-300 hover:border-amber-400 bg-gradient-to-br from-amber-25 to-yellow-25 hover:shadow-xl'
         } ${isAnalyzing ? 'pointer-events-none opacity-60' : ''}`}
         onDragEnter={handleDrag}
         onDragLeave={handleDrag}
@@ -86,37 +86,43 @@ export default function FileUploader({ onFileSelect, isAnalyzing }: FileUploader
         {selectedFile ? (
           <div className="text-center">
             <div className="flex items-center justify-center mb-4">
-              {getFileIcon(selectedFile)}
+              <div className="bg-amber-100 p-3 rounded-full border-2 border-amber-300 mr-2">
+                {getFileIcon(selectedFile)}
+              </div>
               <button
                 onClick={clearFile}
-                className="ml-4 p-1 rounded-full bg-red-100 hover:bg-red-200 transition-colors"
+                className="ml-4 p-2 rounded-full bg-red-100 hover:bg-red-200 transition-colors border-2 border-red-300 shadow-md"
                 disabled={isAnalyzing}
               >
                 <X className="w-4 h-4 text-red-600" />
               </button>
             </div>
-            <p className="text-sm font-medium text-gray-700 mb-2">{selectedFile.name}</p>
-            <p className="text-xs text-gray-500">
+            <p className="text-sm font-medium text-amber-800 mb-2 font-serif">{selectedFile.name}</p>
+            <p className="text-xs text-amber-600 font-serif">
               {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
             </p>
             {isAnalyzing && (
               <div className="mt-4 flex items-center justify-center space-x-2">
-                <Loader2 className="w-5 h-5 animate-spin text-blue-600" />
-                <span className="text-sm text-blue-600 font-medium">Analyzing...</span>
+                <Loader2 className="w-5 h-5 animate-spin text-amber-600" />
+                <span className="text-sm text-amber-700 font-medium font-serif">Investigating Evidence...</span>
               </div>
             )}
           </div>
         ) : (
           <div className="text-center">
-            <Upload className="mx-auto w-12 h-12 text-gray-400 mb-4" />
-            <p className="text-lg font-medium text-gray-700 mb-2">
-              Upload an image or video
+            <div className="relative mb-6">
+              <div className="bg-gradient-to-br from-amber-200 to-yellow-200 p-4 rounded-full border-2 border-amber-400 shadow-lg mx-auto w-fit">
+                <Upload className="w-12 h-12 text-amber-800 animate-bounce" />
+              </div>
+            </div>
+            <p className="text-xl font-bold text-amber-800 mb-2 font-serif">
+              Submit Evidence for Investigation
             </p>
-            <p className="text-sm text-gray-500 mb-4">
-              Drag and drop your files here, or click to browse
+            <p className="text-sm text-amber-700 mb-4 font-serif">
+              Drag and drop your suspicious files here, or click to browse the case files
             </p>
-            <p className="text-xs text-gray-400">
-              Supports: JPG, PNG, GIF, MP4, MOV, AVI (Max 50MB)
+            <p className="text-xs text-amber-600 font-serif italic">
+              Accepted Evidence: JPG, PNG, GIF, MP4, MOV, AVI (Maximum 50MB per file)
             </p>
           </div>
         )}
